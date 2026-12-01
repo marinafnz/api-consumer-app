@@ -1,10 +1,12 @@
 const API_URL = 'https://jsonplaceholder.typicode.com/posts';
 let currentPage = 1;
 const itemsPerPage = 10; // ¿Cuántos ítems por página quieres mostrar
+const searchInput = document.getElementById("inp");
+const errorElement = document.getElementById("errorR");
+const apiSelector = document.getElementById("apiR");
+const loadingElement = document.getElementById("loading");
+const fetchButton = document.getElementById("btn");
 
-// Referencias a los elementos del DOM:
-// apiSelector, searchInput, fetchButton, loadingElement, errorElement, resultsContainer, paginationContainer
-// ... (Obtiene las referencias con document.getElementById)
 
 // Event Listener para el botón "Obtener Datos"
 // ... (Añade el evento listener al fetchButton para llamar fetchData)
