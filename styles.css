@@ -35,3 +35,29 @@ button:hover {
     color: white;
     border-radius: 19px;
 }
+
+#loading {
+    height: 20px;
+}
+
+.error {
+    font-weight: bold;
+}
+
+#result {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.card{
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+    transition: transform 0.25s ease , box-shadow 0.25s ease;
+}
+
+.card:hover{
+    transform: scale(1.03);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.15);
+}
+
