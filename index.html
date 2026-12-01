@@ -5,12 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>API</title>
     <link rel="stylesheet" href="styles.css">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
 </head>
-<body>
+<body class="container">
     <header>
         <h1>API CONSUME</h1>
     </header>
-    <main>
+    <main >
         <section>
             <select>
                 <option value="F">Utiliza Fetch()</option>
@@ -20,8 +25,8 @@
             </select>
         </section>
         <section>
-            <progress id="charge" hidden></progress>
-            <p id="errorResponse" role="alert" hidden></p>
+            <progress id="loading" hidden></progress>
+            <p id="error" role="alert" hidden></p>
         </section>
         <section>
             <p id="apiResponse" hidden></p>
