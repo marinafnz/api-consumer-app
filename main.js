@@ -14,22 +14,21 @@ fetchButton.addEventListener("click", (event) => {
 })
 
 
-function showLoading(element) {
-    element.hidden = false
+function showLoading() {
+    loadingElement.hidden = false
 }
 
-function hideLoading(element) {
-    element.hidden = true
+function hideLoading() {
+    loadingElement.hidden = true
 }
 
 function showError (message) {
     errorElement.textContent = message
-    showLoading()
+    errorElement.hidden = false
 }
 
-// Función para ocultar mensajes de error 
 function hideError() {
-     // ... (Añade la clase 'hidden' a errorElement)
+    errorElement.hidden = true
 }
 
 // Función principal para obtener datos (a implementar) 
