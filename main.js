@@ -8,22 +8,23 @@ const loadingElement = document.getElementById("loading");
 const fetchButton = document.getElementById("btn");
 
 
-// Event Listener para el botón "Obtener Datos"
-// ... (Añade el evento listener al fetchButton para llamar fetchData)
+fetchButton.addEventListener("click", (event) => {
+    event.preventDefault()
+    // llamar a fetch data ???
+})
 
-// Función para mostrar el indicador de carga 
-function showLoading() {
-     // ... (Elimina la clase 'hidden' de loadingElement)
+
+function showLoading(element) {
+    element.hidden = false
 }
 
-// Función para ocultar el indicador de carga 
-function hideLoading() {
-    // ... (Añade la clase 'hidden' a loadingElement)
+function hideLoading(element) {
+    element.hidden = true
 }
 
-// Función para mostrar mensajes de error 
 function showError (message) {
-    // ... (Actualiza el texto de errorElement y elimina la clase 'hidden')
+    errorElement.textContent = message
+    showLoading()
 }
 
 // Función para ocultar mensajes de error 
