@@ -20,20 +20,26 @@
             <select>
                 <option value="F">Utiliza Fetch()</option>
                 <option value="A">Utiliza Axios()</option>
-                <input type="text" placeholder="Búsqueda">
+                <input type="text" placeholder="Búsqueda" id="inp"> 
                 <button id="btn">Obtener Datos</button>
             </select>
         </section>
         <section>
-            <progress id="loading" hidden></progress>
-            <p id="error" role="alert" hidden></p>
+            <progress id="loading" ></progress>
         </section>
-        <section>
-            <p id="apiResponse" hidden></p>
+        <section class="resultsContainer">
+            <p id="errorR" role="alert" ></p>
+            <p id="apiR" ></p>
         </section>
-        <footer>
-
-        </footer>
+        <nav class="paginationContainer">
+            <a href=""><</a>
+            <a href="">1</a>
+            <a href="">2</a>
+            <a href="">3</a>
+            <a href="">4</a>
+            <a href="">5</a>
+            <a href="">></a>
+        </nav>
     </main>
 </body>
 </html>
