@@ -3,7 +3,7 @@
 }
 
  .container {
-    background-color: darkolivegreen;
+    background-color: rgb(27, 3, 53);
     color: white;
     display: flex;
     flex-direction: column;
@@ -14,27 +14,39 @@
 select {
     display: flex;
     flex-direction: column;
+    background-color: black;
+    color: aliceblue;
+    padding: 10px;
+}
+main{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    gap: 15px;
 }
 
 section {
     display: flex;
-    margin-left: 75px;
     flex-direction: column;
     gap: 25px;
     width: fit-content;
 }
 
 button{
-    background-color: rgb(6, 15, 3);
-    color: rgb(146, 186, 83);
+    background-color: rgb(255, 151, 40);
+    color: rgb(0, 0, 0);
     border-radius: 10px;
     padding: 8px;
 }
 
 button:hover {
-    background-color: rgb(124, 143, 91);
-    color: white;
+    background-color: rgb(26, 0, 128);
+    color: rgb(255, 255, 255);
     border-radius: 19px;
+    font-size: 16px;
 }
 
 #loading {
@@ -43,17 +55,37 @@ button:hover {
 
 .error {
     font-weight: bold;
-}
+    color: white;
+    background-color: red;
+    }
 
 #result {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 }
 
+h1{
+    margin-top: 80px;
+    font-size: 40px;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+input{
+    background-color: black;
+    color: rgb(187, 211, 161);
+}
+
+footer {
+    padding: 10px;
+    gap: 10px;
+    background-color: rgb(8, 2, 58);
+    border-radius: 10px;
+}
+
 .card{
     border: none;
     border-radius: 10px;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+    box-shadow: 0 4px 12px rgba(106, 114, 40, 0.1);
     transition: transform 0.25s ease , box-shadow 0.25s ease;
 }
 
