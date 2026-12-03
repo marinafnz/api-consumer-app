@@ -53,10 +53,13 @@ button:hover {
     height: 20px;
 }
 
-.error {
+#errorR {
     font-weight: bold;
+    font-size: 18px;
     color: white;
     background-color: red;
+    padding: 10px;
+    border-radius: 10px;
     }
 
 #result {
