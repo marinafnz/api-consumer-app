@@ -9,24 +9,23 @@
     <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
 </head>
 <body class="container">
     <header>
         <h1>API CONSUME</h1>
     </header>
     <main >
-        <section>
+        <form id="apiForm">
             <select>
-                <option value="F">Utiliza Fetch()</option>
-                <option value="A">Utiliza Axios()</option>
+                    <option value="F">Utiliza Fetch()</option>
+                    <option value="A">Utiliza Axios()</option>
             </select>
-        </section>
-        <section>
-            <input type="text" placeholder="Búsqueda" id="inp"> 
-            <button id="btn">Obtener Datos</button>
-            <progress id="loading" ></progress>
-        </section>
+            <section>
+                <input type="text" placeholder="Búsqueda" id="inp"> 
+                <button id="btn">Obtener Datos</button>
+                <progress id="loading" ></progress>
+            </section>
+        </form>
         <section class="resultsContainer">
             <p id="errorR" role="alert" ></p>
             <p id="apiR" ></p>
@@ -43,6 +42,7 @@
             </nav>        
         </footer>
     </main>
+    <script src="./node_modules/axios/dist/axios.min.js"></script>
     <script type="module" src="main.js"></script>
 </body>
 </html>
