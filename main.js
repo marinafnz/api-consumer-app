@@ -66,29 +66,34 @@ function displayResults (items, totalItems) {
     hideError();
     if (!items || items.length === 0){
         const parrafo = document.createElement("p");
-        parrafo.textContent = "No hay resultados."
+        parrafo.textContent = "No hay resultados.";
         apiSelector.appendChild(parrafo);
-        setupPagination(0)
+        setupPagination(0);
         return
     }
     for (let i = 0 ; i < items.length; i++){
-        const item = items[i]
+        const item = items[i];
+        
         const card = document.createElement("div");
         card.classList.add("card");
-        const title = document.createElement("h3")
-        title.textContent = item.title
-        const body = document.createElement("p")
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+        const id = document.createElement("span");
+        id.textContent = `#${item.id}`;
+        const body = document.createElement("p");
         body.textContent = item.body
+
+        card.appendChild(id);
         card.appendChild(title);
-        card.appendChild(body)
-        apiSelector.appendChild(card)
+        card.appendChild(body);
+        apiSelector.appendChild(card);
     }
     setupPagination(totalItems)
      // ... (Implementa la lógica para mostrar cada "ítem" como una tarjeta y para llamar setupPagination)
 }
 
 function setupPagination (totalItems) {
-    paginationContainer.textContent = ""
+    paginationContainer.textContent = "";
     const totalPages = Math.ceil(totalItems / itemsPerPage);
     if (totalPages <= 1) {
         return
@@ -96,7 +101,7 @@ function setupPagination (totalItems) {
     for (let i = 1; i <= totalPages; i++){
         const button = document.createElement("button");
         button.textContent = i;
-        button.disabled = i === currentPage
+        button.disabled = i === currentPage;
 
         button.addEventListener("click", () => {
             currentPage = i
