@@ -6,7 +6,7 @@ Aplicación web sencilla hecha con HTML, CSS y JavaScript para consultar datos d
 
 ## ¿Qué hace?
 * Permite elegir si pedir los datos con **Fetch** o con **Axios**.
-* Busca posts filtrando por texto (`q`) y pagina resultados (`_page` y `_limit`).
+* Busca posts filtrando por texto (`q`) y pagina los resultados (`_page` y `_limit`).
 * Muestra un aviso mientras carga, un mensaje si hay error o si no aparecen resultados, y pinta cada post como una tarjeta.
 * Genera botones de paginación y desactiva el de la página actual para saber dónde estás.
 
