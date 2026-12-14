@@ -1,12 +1,14 @@
+
 const API_URL = 'https://jsonplaceholder.typicode.com/posts';
-let currentPage = 1;
-const itemsPerPage = 10; // ¿Cuántos ítems por página quieres mostrar
+const itemsPerPage = 10; // ¿Cuántos ítems por página quieres mostrar?
 const searchInput = document.getElementById("inp");
 const errorElement = document.getElementById("errorR");
 const apiSelector = document.getElementById("apiR");
 const loadingElement = document.getElementById("loading");
 const form = document.getElementById("apiForm")
 const paginationContainer = document.querySelector(".paginationContainer")
+let currentPage = 1;
+
 hideLoading()
 hideError()
 
@@ -128,7 +130,7 @@ async function fetchDataWithFetch( searchTerm ) {
         throw new Error(`Error HTTP: ${response.status}`)
     }
     const data = await response.json()
-    const totalItems = Number(response.headers.get("x-total-count")) || data.length;
+    const totalItems =response.headers.get("x-total-count") || data.length;
     console.log(data);  
     console.log(totalItems);    
     return {data , totalItems}   
@@ -147,7 +149,7 @@ try {
     });
 
     const data = response.data;
-    const totalItems = Number(response.headers["x-total-count"]) || data.length;
+    const totalItems = response.headers["x-total-count"] || data.length;
 
     console.log("Respuesta completa:", response);
     console.log("Datos recibidos:", data);
@@ -155,6 +157,7 @@ try {
 
     displayResults(data, totalItems);
     return { data, totalItems };
+
   } catch (error) {
     const message = error.response?.statusText || error.message;
     console.error("Error en Axios:", message);
