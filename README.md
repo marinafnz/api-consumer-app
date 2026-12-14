@@ -15,19 +15,6 @@ Aplicación web sencilla hecha con HTML, CSS y JavaScript para consultar datos d
 * `styles.css`: estilos generales, rejilla adaptable (`CSS Grid`) para las tarjetas y diseño de controles y botones.
 * `main.js`: lógica de peticiones con Fetch y Axios, manejo de errores/carga, renderizado de tarjetas y paginación.
 
-## Cómo instalar y probar en tu PC
-1. Clona el repositorio o descarga el código en una carpeta:
-   ```bash
-   git clone [https://github.com/marinafnz/api-consumer-app.git](https://github.com/marinafnz/api-consumer-app.git)
-   ```
-2. Entra en la carpeta del proyecto:
-   ```bash
-   cd api-consumer-app
-   ```
-3. Abre `index.html` en tu navegador .
-
-4. Estructura del proyecto
-
 ```text
 4.1_api-consumer-app/
 ├── favicon/
@@ -40,3 +27,16 @@ Aplicación web sencilla hecha con HTML, CSS y JavaScript para consultar datos d
 ├── README.md
 └── styles.css
 ```
+
+## Cómo instalar y probar en tu PC
+1. Clona el repositorio o descarga el código en una carpeta:
+   ```bash
+   git clone [https://github.com/marinafnz/api-consumer-app.git](https://github.com/marinafnz/api-consumer-app.git)
+   ```
+2. Entra en la carpeta del proyecto:
+   ```bash
+   cd api-consumer-app
+   ```
+3. Abre `index.html` en tu navegador .
+
+
