@@ -7,8 +7,8 @@ body{
 }
 
  .container {
-    background-color: rgb(27, 3, 53);
-    color: white;
+    background-color: rgb(141, 108, 176);
+    color: rgb(0, 0, 0);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -18,8 +18,8 @@ body{
 select {
     display: flex;
     flex-direction: column;
-    background-color: black;
-    color: aliceblue;
+    background-color: rgb(238, 185, 107);
+    color: rgb(0, 0, 0);
     padding: 5px;
     margin: 10px;
 }
@@ -50,7 +50,7 @@ button{
 }
 
 button:hover {
-    background-color: rgb(26, 0, 128);
+    background-color: rgb(94, 0, 128);
     color: rgb(255, 255, 255);
     border-radius: 19px;
     font-size: 16px;
@@ -82,15 +82,17 @@ h1{
 }
 
 input{
-    background-color: black;
-    color: rgb(187, 211, 161);
+    background-color: rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
 }
 
 footer {
-    padding: 10px;
     gap: 10px;
-    background-color: rgb(8, 2, 58);
-    border-radius: 10px;
+    background-color: rgb(185, 96, 176);
+    width: 100%;
+    height: 50px;
+    position: fixed;
+    bottom: 0;
 }
 
 .card{
@@ -113,15 +115,8 @@ footer {
 }
 
 .paginationContainer a {
-    color: white;
+    color: rgb(0, 0, 0);
     text-decoration: none;
     padding: 8px 15px;
     display: inline-block;
-}
-
-footer{
-    width: 100%;
-    height: 50px;
-    position: fixed;
-    bottom: 0;
 }
