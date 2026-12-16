@@ -1,10 +1,11 @@
 
 const API_URL = 'https://jsonplaceholder.typicode.com/posts';
-const itemsPerPage = 10; // ¿Cuántos ítems por página quieres mostrar?
+const itemsPerPage = 10; 
 const searchInput = document.getElementById("inp");
 const errorElement = document.getElementById("errorR");
-const apiSelector = document.getElementById("apiR");
+const apiResponse = document.getElementById("apiR");
 const loadingElement = document.getElementById("loading");
+const select = document.getElementById("select-api")
 const form = document.getElementById("apiForm")
 const paginationContainer = document.querySelector(".paginationContainer")
 let currentPage = 1;
@@ -35,41 +36,35 @@ function hideError() {
     errorElement.hidden = true
 }
 
-// Función principal para obtener datos (a implementar) 
 async function fetchData() {
     const searchTerm = searchInput.value.trim()
-    const useAxios = apiSelector.value === "A" /* ... (Comprueba si apiSelector.value es 'axios') */;
-    
-   showLoading() ;
-     // ... (Limpieza resultados anteriores y paginación anterior)
+    const useAxios = select.value === "axios"
+    apiResponse.textContent = "";
+    hideError();
+    showLoading() ;
 
     try {
         let result;
         if ( useAxios ) {
            result = await fetchDataWithAxios(searchTerm)
-            // ... (Llama la función para obtener datos con Axios)
-
         } else {
            result = await fetchDataWithFetch(searchTerm)
-           // ... (Llama la función para obtener datos con Fetch)
         }
         displayResults(result.data, result.totalItems)
     } catch (error) {
         showError(`ERROR al procesar: ${error.message}`)
-       // ... (Gestiona errores inesperados si escapan de las funciones específicas de Fetch/Axios)
     } finally {
         hideLoading() ;
     }
 }
 
-// Función para la visualización de los resultados y la paginación (a implementar) 
 function displayResults (items, totalItems) {
-    apiSelector.textContent = "";
+    apiResponse.textContent = "";
     hideError();
     if (!items || items.length === 0){
         const parrafo = document.createElement("p");
         parrafo.textContent = "No hay resultados.";
-        apiSelector.appendChild(parrafo);
+        apiResponse.appendChild(parrafo);
         setupPagination(0);
         return
     }
@@ -88,10 +83,9 @@ function displayResults (items, totalItems) {
         card.appendChild(id);
         card.appendChild(title);
         card.appendChild(body);
-        apiSelector.appendChild(card);
+        apiResponse.appendChild(card);
     }
     setupPagination(totalItems)
-     // ... (Implementa la lógica para mostrar cada "ítem" como una tarjeta y para llamar setupPagination)
 }
 
 function setupPagination (totalItems) {
@@ -112,11 +106,8 @@ function setupPagination (totalItems) {
         paginationContainer.appendChild(button)
     }
     return totalPages
-    // ... (Implementa la lógica para crear los botones de paginación)
 }
 
-
-// Función para obtener datos con Fetch (a implementar) 
 async function fetchDataWithFetch( searchTerm ) {
     const params = new URLSearchParams({
         _page: currentPage ,
@@ -130,14 +121,12 @@ async function fetchDataWithFetch( searchTerm ) {
         throw new Error(`Error HTTP: ${response.status}`)
     }
     const data = await response.json()
-    const totalItems =response.headers.get("x-total-count") || data.length;
+    const totalItems =  response.headers.get("x-total-count") || data.length;
     console.log(data);  
     console.log(totalItems);    
     return {data , totalItems}   
 }
-
-// Función para obtener datos con Axios (a implementar)
-                                                                                    
+                                                                           
 async function fetchDataWithAxios ( searchTerm ) {
 try {
     const response = await axios.get(API_URL, {
@@ -155,7 +144,6 @@ try {
     console.log("Datos recibidos:", data);
     console.log("Total en cabecera:", response.headers["x-total-count"]);
 
-    displayResults(data, totalItems);
     return { data, totalItems };
 
   } catch (error) {
@@ -164,8 +152,6 @@ try {
     throw new Error(message);
   }
 }
-
-    // ... (Implementa la petición con Axios)
 
 
 

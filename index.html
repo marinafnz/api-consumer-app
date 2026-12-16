@@ -1,42 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>API</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css" />
 
-    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-16x16.png">
-</head>
-<body class="container">
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="./favicon/favicon-16x16.png"
+    />
+  </head>
+  <body class="container">
     <header>
-        <h1>API CONSUME</h1>
+      <h1>API CONSUME</h1>
     </header>
-    <main >
-        <form id="apiForm">
-            <select>
-                    <option value="F">Utiliza Fetch()</option>
-                    <option value="A">Utiliza Axios()</option>
-            </select>
-            <section>
-                <label for="inp">¿Qué búscas?</label>
-                <input type="text" placeholder="Escribe aqui." id="inp"> 
-                <button id="btn">Obtener Datos</button>
-                <progress id="loading" ></progress>
-            </section>
-        </form>
-        <section class="resultsContainer">
-            <p id="errorR" role="alert" ></p>
-            <p id="apiR" ></p>
+    <main>
+      <form id="apiForm">
+        <label for="select-api">Selecciona la api de tu preferencia:</label>
+        <select id="select-api">
+          <option value="fetch">Fetch()</option>
+          <option value="axios">Axios()</option>
+        </select>
+        <section>
+          <label for="inp">¿Qué búscas?</label>
+          <input type="text" placeholder="Escribe aqui." id="inp" />
+          <button id="btn">Obtener Datos</button>
+          <progress id="loading" aria-label="Cargando resultados."></progress>
         </section>
-        <footer>
-            <nav class="paginationContainer">
-            </nav>        
-        </footer>
+      </form>
+      <section class="resultsContainer">
+        <div id="errorR" role="alert"></div>
+        <div id="apiR"></div>
+      </section>
+      <nav
+        class="paginationContainer"
+        aria-label="Paginación de los resultados."
+      ></nav>
     </main>
     <script src="./node_modules/axios/dist/axios.min.js"></script>
     <script type="module" src="main.js"></script>
-</body>
+  </body>
 </html>
